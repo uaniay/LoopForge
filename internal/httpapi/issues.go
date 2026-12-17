@@ -798,9 +798,9 @@ func promoteClarifiedIssueTodo(issue *domain.Issue) {
 }
 
 const (
-	clarificationHeading        = "## LoopForge 澄清结论"
+	clarificationHeading        = "## ADE 澄清结论"
 	legacyClarificationHeading  = "## AgentFlow 澄清结论"
-	englishClarificationHeading = "## LoopForge clarification conclusion"
+	englishClarificationHeading = "## ADE clarification conclusion"
 )
 
 func appendClarificationDescription(lang locale.Language, description, summary string) string {
@@ -823,7 +823,7 @@ func splitClarificationDescription(description string) (body, summary string) {
 	offset := 0
 	for line := range strings.SplitAfterSeq(description, "\n") {
 		heading := strings.TrimRight(line, " \t\r\n")
-		if heading == clarificationHeading || heading == legacyClarificationHeading || heading == englishClarificationHeading {
+		if heading == clarificationHeading || heading == "## LoopForge 澄清结论" || heading == "## LoopForge clarification conclusion" || heading == legacyClarificationHeading || heading == englishClarificationHeading {
 			return strings.TrimRight(description[:offset], " \t\r\n"), strings.TrimSpace(description[offset+len(line):])
 		}
 		offset += len(line)
@@ -839,8 +839,8 @@ func clarificationComment(issue domain.Issue, summary string) string {
 	} else if issue.Source == "tapd" {
 		source = lang.Text("TAPD 需求", "TAPD requirement")
 	}
-	return fmt.Sprintf(lang.Text("%s\n\n%s\n\n---\n来源：%s `%s`，由 LoopForge 基于当前描述和用户回答生成。",
-		"%s\n\n%s\n\n---\nLoopForge generated this conclusion for %s `%s` from the current description and answers."), lang.Text(clarificationHeading, englishClarificationHeading), strings.TrimSpace(summary), source, issue.ID)
+	return fmt.Sprintf(lang.Text("%s\n\n%s\n\n---\n来源：%s `%s`，由 ADE 基于当前描述和用户回答生成。",
+		"%s\n\n%s\n\n---\nADE generated this conclusion for %s `%s` from the current description and answers."), lang.Text(clarificationHeading, englishClarificationHeading), strings.TrimSpace(summary), source, issue.ID)
 }
 
 func (h issuesHandlers) bindIssueRepositories(v *domain.Issue) error {

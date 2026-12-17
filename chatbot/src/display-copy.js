@@ -18,5 +18,5 @@ export function displayCopy(text) {
 }
 
 export function displayProjectName(id, name) {
-  return id === "welcome" && name === "LoopForge 体验项目" ? displayCopy(name) : name;
+  return id === "welcome" && ["LoopForge 体验项目", "ADE 体验项目"].includes(name) ? displayCopy("ADE 体验项目") : name;
 }

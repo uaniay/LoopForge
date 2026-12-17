@@ -21,7 +21,7 @@ test('built-in project names and new role presets render in English before editi
     openAgentWizard();
   `);
   const options = [...app.document.querySelectorAll('#projectSwitcher option')];
-  assert.equal(options[0].textContent, 'LOOP · LoopForge demo project');
+  assert.equal(options[0].textContent, 'LOOP · ADE demo project');
   assert.equal(options[1].textContent, 'QA · 交班项目');
   const grid = app.document.querySelector('#agentPresetHost');
   assert.doesNotMatch(grid.textContent, HAN);
@@ -513,13 +513,13 @@ test('English project cards and default LOOP options localize the built-in demo 
   t.after(app.close);
   const panel = app.document.createElement('div');
   panel.innerHTML = app.evaluate(`(() => {
-    const seed = {id:'welcome', name:'LoopForge 体验项目', workflowId:'welcome-workflow'};
+    const seed = {id:'welcome', name:'ADE 体验项目', workflowId:'welcome-workflow'};
     const user = {id:'user-project', name:'新建项目'};
     state.data.workflows = [{id:'welcome-workflow', name:'平台验收 · 脚本与审批'}];
     return projectCardHTML(seed) + projectCardHTML(user) + projectDefaultSOPField(seed);
   })()`);
   const [demo, user] = panel.querySelectorAll('.pa-card');
-  assert.equal(demo.getAttribute('aria-label'), 'Open project LoopForge demo project');
+  assert.equal(demo.getAttribute('aria-label'), 'Open project ADE demo project');
   assert.equal(user.querySelector('h3 [data-i18n-skip]').textContent, '新建项目');
   assert.equal(panel.querySelector('option:checked').textContent, 'Platform check · script & approval');
 });

@@ -456,7 +456,7 @@ describe("QuickAccessWizard", () => {
 
 describe("QuickAccessWizard repository permission (#122)", () => {
   const welcome = {
-    id: "welcome", key: "WELCOME", name: "LoopForge 体验项目", ownerId: 99,
+    id: "welcome", key: "WELCOME", name: "ADE 体验项目", ownerId: 99,
     members: [{ userId: 1, role: "member" }], workflowId: "generic-backend-delivery",
   };
   const member = { ...user, isPlatformAdmin: false };
@@ -546,7 +546,7 @@ describe("QuickAccessWizard repository permission (#122)", () => {
     await userAction.click(screen.getByRole("button", { name: "下一步" }));
     await screen.findByText("默认角色与 LOOP", { selector: "h3" });
     expect(screen.getByText("项目与仓库", { selector: "dt" }).parentElement)
-      .toHaveTextContent("使用已有项目「LoopForge 体验项目」");
+      .toHaveTextContent("使用已有项目「ADE 体验项目」");
     expect(screen.queryByText(/绑定 repo/)).toBeNull();
     await userAction.click(screen.getByRole("button", { name: "完成接入" }));
     expect(await screen.findByText("快速接入已完成")).toBeInTheDocument();
@@ -562,7 +562,7 @@ describe("QuickAccessWizard demo project name in English (#1851)", () => {
     window.eval(readFileSync(path.resolve(process.cwd(), "../web/i18n-en.js"), "utf8"));
     window.eval(readFileSync(path.resolve(process.cwd(), "../web/i18n.js"), "utf8"));
     const welcome = {
-      id: "welcome", key: "WELCOME", name: "LoopForge 体验项目", ownerId: 99,
+      id: "welcome", key: "WELCOME", name: "ADE 体验项目", ownerId: 99,
       members: [{ userId: 1, role: "member" }], workflowId: "generic-backend-delivery",
     };
     const member = { ...user, isPlatformAdmin: false };
@@ -590,10 +590,10 @@ describe("QuickAccessWizard demo project name in English (#1851)", () => {
       await userAction.click(screen.getByRole("button", { name: /下一步|Next/ }));
       await screen.findByText(/项目与仓库|Projects & repositories/, { selector: "h3" });
       // The preselected welcome project shows its English display name.
-      await waitFor(() => expect(screen.getByText("LoopForge demo project")).toBeInTheDocument());
+      await waitFor(() => expect(screen.getByText("ADE demo project")).toBeInTheDocument());
       // Any leftover raw demo name must be in a data-i18n-skip span (a name
       // shown as typed), never in a DOM-pass-translatable position.
-      for (const node of screen.queryAllByText("LoopForge 体验项目")) {
+      for (const node of screen.queryAllByText("ADE 体验项目")) {
         expect(node.closest("[data-i18n-skip]")).not.toBeNull();
       }
     } finally {

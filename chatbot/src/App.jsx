@@ -1734,14 +1734,14 @@ export default function App() {
         <button
           className="brand-home"
           onClick={startNewChat}
-          aria-label="LoopForge 首页"
+          aria-label="ADE 首页"
           inert={!sidebar}
           aria-hidden={!sidebar || undefined}
         >
           <span className="brand-icon">
-            <HarnessIcon name="workflow" size={20} />
+            <img src="/favicon.svg?v=ade1" width="25" height="25" alt="" />
           </span>
-          <strong>LoopForge</strong>
+          <strong>ADE</strong>
         </button>
         <IconButton
           className="sidebar-toggle"

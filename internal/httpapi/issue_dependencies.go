@@ -125,7 +125,7 @@ func (h issuesHandlers) startedElsewhere(issueID string) bool {
 
 func (h issuesHandlers) recordDependencyOperation(issueID, detail string) {
 	if _, err := h.repo.PatchIssue(issueID, func(current *domain.Issue) error {
-		current.AppendOperation(domain.IssueOperation{Actor: "LoopForge", Action: "dispatch", Detail: detail})
+		current.AppendOperation(domain.IssueOperation{Actor: "ADE", Action: "dispatch", Detail: detail})
 		return nil
 	}); err != nil {
 		log.Printf("issue %s: record automatic start: %v", issueID, err)

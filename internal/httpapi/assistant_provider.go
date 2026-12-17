@@ -84,7 +84,7 @@ session_tool=name.startswith("mcp__agentflow_session__")
 if session_tool and name in sys.argv[1:] and (event.get("agent_id") or event.get("agent_type")):
     deny("Only Main Bot can use this tool. Report the requested action to Main Bot.")
 if not (subagents or session_tool):
-    deny("Use the tools available through the LoopForge session." if allow_subagents else "Use the LoopForge session MCP tools; native tools are disabled in Main Bot.")
+    deny("Use the tools available through the ADE session." if allow_subagents else "Use the ADE session MCP tools; native tools are disabled in Main Bot.")
 `
 
 func prepareAlternateAssistantCommand(ctx context.Context, req assistantCLIRequest, dir string) (runtime.CommandSpec, error) {

@@ -382,7 +382,7 @@ func (h *assistantHandlers) writeConversationAssets(root string, req assistantRe
 		if err := os.MkdirAll(filepath.Dir(manifest), 0o755); err != nil {
 			return err
 		}
-		if err := os.WriteFile(manifest, []byte(`{"name":"loopforge-roles","description":"Conversation roles from LoopForge"}`), 0o644); err != nil {
+		if err := os.WriteFile(manifest, []byte(`{"name":"loopforge-roles","description":"Conversation roles from ADE"}`), 0o644); err != nil {
 			return err
 		}
 	}

@@ -508,7 +508,7 @@ func englishDiagnosticTimeline(timeline []domain.AssistantDiagnosticEvent) []dom
 		}
 		switch event.Kind {
 		case "mcp.gateway_initialized":
-			event.Message = "CLI connected to the LoopForge session MCP gateway."
+			event.Message = "CLI connected to the ADE session MCP gateway."
 		case "mcp.tools_listed":
 			var count, elapsedMS int
 			if n, err := fmt.Sscanf(event.Message, "平台网关返回 %d 个工具（耗时 %dms）", &count, &elapsedMS); n == 2 && err == nil {

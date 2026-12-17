@@ -103,7 +103,7 @@ func testBackendGenericTemplate() GenericTemplate {
 		},
 		Agents: outAgents,
 		Rules: []domain.RuleDefinition{
-			{ID: GenericRuleCore, Name: "LoopForge 核心", Content: "follow the stored template"},
+			{ID: GenericRuleCore, Name: "ADE 核心", Content: "follow the stored template"},
 			{ID: GenericRuleBackendProfile, Name: "后端画像", Content: "backend delivery"},
 		},
 		Skills: []domain.SkillDefinition{

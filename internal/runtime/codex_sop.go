@@ -247,7 +247,7 @@ func (c *codexSOPClient) translate(line string) string {
 		// Decline the app-server's noninteractive requests. Returning a
 		// cancellation for MCP elicitation leaves the turn running.
 		reply := map[string]any{"id": message.ID, "error": map[string]any{
-			"code": -32601, "message": "Approval is unavailable for unattended LoopForge nodes.",
+			"code": -32601, "message": "Approval is unavailable for unattended ADE nodes.",
 		}}
 		if message.Method == "mcpServer/elicitation/request" {
 			delete(reply, "error")

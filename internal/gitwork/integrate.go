@@ -9,10 +9,10 @@ import (
 // EnsureIdentity gives a checkout a committer identity when it has none.
 func EnsureIdentity(ctx context.Context, workspace string) {
 	if n, _ := C(ctx, workspace, "config", "user.name"); strings.TrimSpace(n) == "" {
-		_, _ = C(ctx, workspace, "config", "user.name", "LoopForge")
+		_, _ = C(ctx, workspace, "config", "user.name", "ADE")
 	}
 	if m, _ := C(ctx, workspace, "config", "user.email"); strings.TrimSpace(m) == "" {
-		_, _ = C(ctx, workspace, "config", "user.email", "loopforge@local")
+		_, _ = C(ctx, workspace, "config", "user.email", "ade@local")
 	}
 }
 
@@ -34,21 +34,21 @@ func MergeLatestIntegration(ctx context.Context, w, work, integrate, label strin
 	if _, err := C(ctx, w, "rev-parse", "--verify", "MERGE_HEAD"); err == nil {
 		_, _ = C(ctx, w, "add", "-A")
 		DropSOPDeliverablesFromIndex(ctx, w)
-		if err := CommitStaged(ctx, w, labelled("LoopForge: resolve integration conflicts", label)); err != nil {
+		if err := CommitStaged(ctx, w, labelled("ADE: resolve integration conflicts", label)); err != nil {
 			return nil, err
 		}
 	}
 	if s, _ := C(ctx, w, "status", "--porcelain"); strings.TrimSpace(s) != "" {
 		_, _ = C(ctx, w, "add", "-A")
 		DropSOPDeliverablesFromIndex(ctx, w)
-		if err := CommitStaged(ctx, w, labelled("LoopForge: save scheduled LOOP work", label)); err != nil {
+		if err := CommitStaged(ctx, w, labelled("ADE: save scheduled LOOP work", label)); err != nil {
 			return nil, err
 		}
 	}
 	if err := FetchBranchHistory(ctx, w, integrate); err != nil {
 		return nil, err
 	}
-	mergeMsg := labelled("LoopForge: merge latest "+integrate, label)
+	mergeMsg := labelled("ADE: merge latest "+integrate, label)
 	if _, err := C(ctx, w, "merge", "--no-edit", "-m", mergeMsg, "origin/"+integrate); err != nil {
 		if _, mergeHeadErr := C(ctx, w, "rev-parse", "--verify", "MERGE_HEAD"); mergeHeadErr != nil {
 			return nil, err
@@ -69,7 +69,7 @@ func MergeLatestIntegration(ctx context.Context, w, work, integrate, label strin
 		// Only LOOP-report conflicts: merge was completed by FinishMergeAfterExcludedConflicts.
 	}
 	DropSOPDeliverablesFromIndex(ctx, w)
-	if err := CommitStaged(ctx, w, labelled("LoopForge: drop LOOP deliverables", label)); err != nil {
+	if err := CommitStaged(ctx, w, labelled("ADE: drop LOOP deliverables", label)); err != nil {
 		return nil, err
 	}
 	return nil, nil
@@ -93,7 +93,7 @@ func MergeLatestRemoteBranch(ctx context.Context, w, branch string) ([]string, e
 	if err := FetchBranchHistory(ctx, w, branch); err != nil {
 		return nil, err
 	}
-	mergeMsg := "LoopForge: merge latest " + branch
+	mergeMsg := "ADE: merge latest " + branch
 	if _, err := C(ctx, w, "merge", "--no-edit", "-m", mergeMsg, "origin/"+branch); err != nil {
 		if _, mergeHeadErr := C(ctx, w, "rev-parse", "--verify", "MERGE_HEAD"); mergeHeadErr != nil {
 			return nil, err

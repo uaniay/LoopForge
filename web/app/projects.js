@@ -144,7 +144,7 @@ function projectCountsHTML(counts,projectId=''){
 
 function projectDisplayName(project){
   const name=project.name||project.id;
-  return project.id==='welcome'&&name==='LoopForge 体验项目'?lfT(name,'LoopForge demo project'):name;
+  return project.id==='welcome'&&['LoopForge 体验项目','ADE 体验项目'].includes(name)?lfT('ADE 体验项目','ADE demo project'):name;
 }
 
 function projectCardHTML(p,ctx={}){

@@ -70,5 +70,5 @@ func dockerPasswdWithUser(passwd string, uid, gid int) (string, bool) {
 	if passwd != "" && !strings.HasSuffix(passwd, "\n") {
 		passwd += "\n"
 	}
-	return passwd + fmt.Sprintf("%s:!:%d:%d:LoopForge CLI:/tmp:/bin/false\n", name, uid, gid), true
+	return passwd + fmt.Sprintf("%s:!:%d:%d:ADE CLI:/tmp:/bin/false\n", name, uid, gid), true
 }
